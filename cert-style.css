@@ -1,0 +1,95 @@
+/* Paleta de colores Premium */
+:root {
+    --gold: #b8860b;
+    --dark-blue: #1a2a6c;
+    --paper: #fdfdfd;
+}
+
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background-color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Panel de Control */
+.admin-panel {
+    background: #fff;
+    padding: 20px;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.form-group { display: flex; gap: 10px; margin-bottom: 15px; }
+input { padding: 10px; flex: 1; border: 1px solid #ccc; border-radius: 4px; }
+.btn-print { background: var(--dark-blue); color: white; border: none; padding: 12px 25px; cursor: pointer; border-radius: 5px; font-weight: bold; }
+
+/* ESTRUCTURA DEL CERTIFICADO */
+#certificado-area {
+    width: 297mm; /* Tamaño A4 Horizontal */
+    height: 210mm;
+    background-color: var(--paper);
+    padding: 10mm;
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.border-outer {
+    border: 10px solid var(--dark-blue);
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.border-inner {
+    border: 2px solid var(--gold);
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+    box-sizing: border-box;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Tipografía */
+.txt-sub { font-family: 'Cinzel', serif; font-size: 1.5rem; letter-spacing: 5px; color: var(--gold); }
+.txt-otorgado { font-style: italic; margin-top: 20px; }
+
+#certNombre {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 4rem;
+    margin: 10px 0;
+    color: var(--dark-blue);
+}
+
+#certCurso { font-family: 'Cinzel', serif; font-size: 2rem; color: #333; margin: 10px 0; }
+
+/* Firmas y Sellos */
+footer { display: flex; justify-content: space-around; align-items: flex-end; margin-top: 40px; }
+.linea-firma { width: 200px; border-top: 1px solid #000; margin-bottom: 5px; }
+.sello-circular {
+    width: 80px; height: 80px; border: 4px double var(--gold);
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; color: var(--gold); font-weight: bold; font-size: 0.7rem;
+    transform: rotate(-15deg);
+}
+
+/* IMPRESIÓN */
+@media print {
+    .no-print { display: none !important; }
+    body { background: none; padding: 0; }
+    #certificado-area { margin: 0; border: none; }
+    * { -webkit-print-color-adjust: exact !important; }
+}

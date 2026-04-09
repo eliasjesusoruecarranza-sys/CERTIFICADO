@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Certificados Pro</title>
+    <link rel="stylesheet" href="cert-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="no-print admin-panel">
+        <h1>Configuración de Certificado</h1>
+        <div class="form-group">
+            <input type="text" id="inputNombre" placeholder="Nombre del Graduado">
+            <input type="text" id="inputCurso" placeholder="Nombre del Curso">
+            <input type="date" id="inputFecha">
+        </div>
+        <button class="btn-print" onclick="window.print()">Descargar Certificado (PDF)</button>
+    </div>
+
+    <div id="certificado-area">
+        <div class="border-outer">
+            <div class="border-inner">
+                <header>
+                    <div class="logo-placeholder">📜</div>
+                    <p class="txt-sub">CERTIFICADO DE EXCELENCIA</p>
+                </header>
+
+                <main>
+                    <p class="txt-otorgado">Este documento se otorga con honor a:</p>
+                    <h2 id="certNombre">ELIAS JESUS ORUÉ</h2>
+                    
+                    <div class="content-body">
+                        <p>Por haber completado con éxito y distinción el curso de:</p>
+                        <h3 id="certCurso">PROGRAMACIÓN WEB PROFESIONAL</h3>
+                    </div>
+
+                    <p class="txt-fecha">Dado en la fecha de: <span id="certFecha">09 de Abril de 2026</span></p>
+                </main>
+
+                <footer>
+                    <div class="firma">
+                        <div class="linea-firma"></div>
+                        <p>Director Académico</p>
+                    </div>
+                    <div class="sello">
+                        <div class="sello-circular">OFICIAL</div>
+                    </div>
+                    <div class="firma">
+                        <div class="linea-firma"></div>
+                        <p>Instructor del Curso</p>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="cert-script.js"></script>
+</body>
+</html>
